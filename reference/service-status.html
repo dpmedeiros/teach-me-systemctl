@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Service status · systemctl reference</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+  <main class="page reference">
+    <nav class="top-nav" aria-label="Course">
+      <a href="../index.html">Teach Me systemctl</a>
+      <a href="../lessons/0001-read-service-status.html">Lesson 1</a>
+    </nav>
+
+    <header class="hero">
+      <h1>Service status reference</h1>
+      <p class="lede">Commands and fields for checking a service from the terminal.</p>
+    </header>
+
+    <section class="course-section" aria-labelledby="commands">
+      <h2 id="commands">Commands</h2>
+      <dl class="reference-list">
+        <dt><code>systemctl --no-pager list-units --type=service</code></dt>
+        <dd>List active and failed service units, plus any with a pending job. Add <code>--all</code> to include loaded inactive units.</dd>
+        <dt><code>systemctl list-unit-files --type=service</code></dt>
+        <dd>List installed service unit files and their enablement, including files for units that may be absent from <code>list-units</code>.</dd>
+        <dt><code>systemctl --no-pager status NAME.service</code></dt>
+        <dd>Inspect a service by name. Expect its runtime state, definition path if available, and recent log lines when available.</dd>
+      </dl>
+    </section>
+
+    <section class="course-section" aria-labelledby="fields">
+      <h2 id="fields">Status fields</h2>
+      <dl class="field-list">
+        <dt><code>Loaded</code></dt>
+        <dd>Whether the unit definition loaded. May also show the file path and current enablement.</dd>
+        <dt><code>static</code></dt>
+        <dd>An enablement state for a unit without instructions for <code>systemctl enable</code>. Other units can still activate it.</dd>
+        <dt><code>preset</code></dt>
+        <dd>The default enablement policy.</dd>
+        <dt><code>Active</code></dt>
+        <dd>Runtime state. Common readings include <code>active (running)</code>, <code>inactive (dead)</code>, and <code>failed</code>.</dd>
+        <dt><code>Main PID</code></dt>
+        <dd>The main process ID when systemd reports one.</dd>
+      </dl>
+    </section>
+
+    <footer class="page-footer">
+      <p>Use <code>man systemctl</code> to check the documentation for your installed version.</p>
+      <a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html">Upstream systemctl manual</a>
+    </footer>
+  </main>
+</body>
+</html>

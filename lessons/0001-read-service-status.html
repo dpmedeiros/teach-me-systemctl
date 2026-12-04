@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lesson 1 · Read a service’s status</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+  <main class="page">
+    <nav class="top-nav" aria-label="Course">
+      <a href="../index.html">Teach Me systemctl</a>
+      <a href="../reference/service-status.html">Service status reference</a>
+    </nav>
+
+    <header class="hero">
+      <p class="lesson-meta">Lesson 1 · 10 minutes</p>
+      <h1>Read a service’s status</h1>
+      <p class="lede">When you hear “the service is down,” find the right service and read what systemd says about it.</p>
+    </header>
+
+    <section class="course-section" aria-labelledby="inspect">
+      <h2 id="inspect">Find the service and inspect it</h2>
+      <p>
+        <strong>systemd</strong> is the manager that starts and tracks services. A <strong>unit</strong> is a named
+        object it manages. A service is one type of unit, so service unit names end in <code>.service</code>.
+        <a href="https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html">systemd.unit manual</a>
+      </p>
+      <p>On Linux running systemd, list service units and inspect one by its full name.</p>
+      <pre class="terminal" tabindex="0" aria-label="Commands to list and inspect services"><code>systemctl --no-pager list-units --type=service
+systemctl --no-pager status systemd-journald.service</code></pre>
+      <p>
+        If <code>systemd-journald.service</code> is absent, pick a name from the <code>UNIT</code> column.
+        These commands inspect services without starting or stopping them.
+        <a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html">systemctl manual</a>
+      </p>
+    </section>
+
+    <section class="course-section" aria-labelledby="interpret">
+      <h2 id="interpret">Read <code>Loaded</code> and <code>Active</code></h2>
+      <figure>
+        <figcaption>Example output for a fictional service</figcaption>
+        <pre class="terminal" tabindex="0" aria-label="Status output for report-worker.service"><code>● report-worker.service - Report worker
+     <span class="output-label">Loaded:</span> loaded (/etc/systemd/system/report-worker.service; disabled)
+     <span class="output-label">Active:</span> active (running)
+   Main PID: 4218 (report-worker)</code></pre>
+      </figure>
+
+      <dl class="field-list">
+        <dt><code>Loaded</code></dt>
+        <dd>
+          systemd loaded a definition from <code>/etc/systemd/system/report-worker.service</code>.
+          Its <strong>enablement</strong>, which describes how the unit is configured for automatic activation,
+          is <code>disabled</code> here.
+        </dd>
+        <dt><code>Active</code></dt>
+        <dd>
+          The service is <code>active (running)</code>. A disabled service can be running, for instance after
+          someone starts it by hand. <code>Main PID</code> is the main process ID when one is shown.
+        </dd>
+      </dl>
+
+      <p>
+        If the <code>Loaded</code> line also shows <code>preset: enabled</code>, the preset is the default policy.
+        The value before <code>preset:</code> reports the unit’s current enablement.
+        <a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html">systemctl manual</a>
+      </p>
+    </section>
+
+    <section class="course-section exercises" aria-labelledby="practice">
+      <h2 id="practice">Exercises</h2>
+      <p>Try each answer before opening the feedback. The first two exercises work without a terminal.</p>
+
+      <article class="exercise">
+        <h3>1. Recall the command</h3>
+        <p>From memory, write the command that shows the current status of <code>sync-worker.service</code>.</p>
+        <details>
+          <summary>Check the command</summary>
+          <p>
+            <code>systemctl status sync-worker.service</code> works. Add <code>--no-pager</code> to leave the output in your terminal.
+          </p>
+        </details>
+      </article>
+
+      <article class="exercise">
+        <h3>2. Interpret an enabled service</h3>
+        <pre class="terminal" tabindex="0" aria-label="Status output for sync-worker.service"><code>× sync-worker.service - Sync worker
+     Loaded: loaded (/etc/systemd/system/sync-worker.service; enabled)
+     Active: failed (Result: exit-code)</code></pre>
+        <p>Did systemd load a definition? Is the unit enabled? What’s its current state? How much do these lines tell you about the cause?</p>
+        <details>
+          <summary>Check your interpretation</summary>
+          <p>The definition loaded and the unit is enabled. The current state is <code>failed</code>.</p>
+          <p><code>Result: exit-code</code> gives a failure category. You’d inspect the recent logs to find out what went wrong.</p>
+        </details>
+      </article>
+
+      <article class="exercise">
+        <h3>3. Inspect a service on your machine</h3>
+        <p>
+          Pick a different service from the list and run <code>status</code> on it. Write one sentence giving the unit
+          name, its current state, and the enablement shown in <code>Loaded</code>, if present. Cite the fields you used.
+          If this terminal can’t connect to systemd, use the sample below.
+        </p>
+        <details>
+          <summary>Open an offline sample</summary>
+          <pre class="terminal" tabindex="0" aria-label="Status output for thumbnail-worker.service"><code>○ thumbnail-worker.service - Thumbnail worker
+     Loaded: loaded (/etc/systemd/system/thumbnail-worker.service; disabled)
+     Active: inactive (dead)</code></pre>
+        </details>
+        <details>
+          <summary>Check your report</summary>
+          <p>
+            Use the unit name at the top, the state from <code>Active</code>, and the enablement from <code>Loaded</code>.
+            In the sample, <code>thumbnail-worker.service</code> is inactive and disabled.
+          </p>
+        </details>
+      </article>
+    </section>
+
+    <footer class="page-footer">
+      <p>Tomorrow, recall the command from Exercise 1 before reopening the page.</p>
+      <p>Share your answer to Exercise 3 or ask about any line you couldn’t explain in the course chat.</p>
+      <nav aria-label="Review and reading">
+        <a href="../index.html">Course roadmap</a>
+        <a href="../reference/service-status.html">Service status reference</a>
+        <a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html">Primary reading · systemctl manual</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>

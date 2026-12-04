@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teach Me systemctl</title>
+  <link rel="stylesheet" href="assets/course.css">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1>Teach Me <code>systemctl</code></h1>
+      <p class="lede">Learn to inspect, manage, and troubleshoot Linux services. Every lesson includes exercises.</p>
+      <a class="button" href="lessons/0001-read-service-status.html">Start Lesson 1</a>
+    </header>
+
+    <section class="course-section" aria-labelledby="roadmap">
+      <h2 id="roadmap">Course roadmap</h2>
+      <ol class="roadmap">
+        <li><a href="lessons/0001-read-service-status.html">Read a service’s status</a></li>
+        <li>Find units and interpret the journal with <code>journalctl</code></li>
+        <li>Start, stop, restart, and reload services</li>
+        <li>Manage enablement, masks, and presets</li>
+        <li>Write a service and verify its unit file</li>
+        <li>Edit, reload, and revert unit configuration</li>
+        <li>Run per-user services with <code>systemctl --user</code></li>
+        <li>Trace dependencies and startup order</li>
+        <li>Read system health and work with boot targets</li>
+        <li>Trigger services with timers and sockets</li>
+        <li>Diagnose failures and recover from a broken service</li>
+        <li>Query remote managers and use properties and exit codes in scripts</li>
+      </ol>
+    </section>
+
+    <footer class="page-footer">
+      <nav aria-label="Course resources">
+        <a href="reference/service-status.html">Service status reference</a>
+        <a href="https://www.freedesktop.org/software/systemd/man/latest/systemctl.html">Upstream manual</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>
